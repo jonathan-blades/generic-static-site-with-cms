@@ -1,0 +1,19 @@
+{
+  "title": "Good wheels. Great rides.",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "The best rides start where the rubber meets the road. At Two Tyred, we make bicycle wheels for the journeys you take every day and the ones you remember long after."
+    },
+    { "type": "cta", "label": "Get to know Two Tyred", "url": "/about/" },
+    {
+      "type": "text",
+      "text": "## Made for the way you ride\n\nEarly commutes. Long weekends. The scenic route home. Whatever your kind of riding, a good set of wheels should feel right from the first turn to the last.\n\n- **Road:** for smooth tarmac, long climbs and the open road.\n- **Gravel:** for mixed surfaces and taking the less-travelled turn.\n- **Everyday:** for the regular rides that make up your week.\n\nWe bring thoughtful design and a love of cycling together to make wheels that are ready for the road ahead."
+    },
+    {
+      "type": "text",
+      "text": "## The details make the difference\n\nA wheel is more than the sum of its parts. It's the connection between you, your bike and the ground beneath you. We care about those details, because every ride deserves a little more confidence and a lot more joy."
+    },
+    { "type": "cta", "label": "Talk to us about wheels", "url": "/contact/" }
+  ]
+}

@@ -82,6 +82,7 @@ out
 .nuxt
 dist
 .output
+_site/
 
 # NitroJS
 .nitro/

@@ -1,0 +1,29 @@
+{% assign pageData = sitepages[contentKey] %}
+<!doctype html>
+<html lang="en">
+  {% include "head.liquid" %}
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    {% include "header.liquid" %}
+    <main id="main" class="site-main container page page--{{ contentKey }}" tabindex="-1">
+      <header class="page-header">
+        <div class="page-header__copy">
+          <p class="eyebrow">
+            {% case contentKey %}
+              {% when "home" %}For everyday rides
+              {% when "about" %}Our point of view
+              {% when "contact" %}Talk wheels with us
+            {% endcase %}
+          </p>
+          <h1>{{ pageData.title | escape }}</h1>
+        </div>
+        <span class="page-header__wheel" aria-hidden="true"></span>
+      </header>
+      {% include "blocks.liquid" %}
+      {% if contentKey == "contact" and site.email != empty %}
+        <p class="contact-email">Contact us: <a href="mailto:{{ site.email | escape }}">{{ site.email | escape }}</a></p>
+      {% endif %}
+    </main>
+    {% include "footer.liquid" %}
+  </body>
+</html>

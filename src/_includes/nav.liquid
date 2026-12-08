@@ -1,0 +1,7 @@
+<nav aria-label="Main navigation">
+  <ul class="navigation">
+    <li><a href="{{ '/' | url }}"{% if contentKey == 'home' %} aria-current="page"{% endif %}>Home</a></li>
+    <li><a href="{{ '/about/' | url }}"{% if contentKey == 'about' %} aria-current="page"{% endif %}>About us</a></li>
+    <li><a href="{{ '/contact/' | url }}"{% if contentKey == 'contact' %} aria-current="page"{% endif %}>Contact</a></li>
+  </ul>
+</nav>

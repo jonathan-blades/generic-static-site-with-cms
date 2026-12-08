@@ -1,0 +1,18 @@
+{
+  "title": "A little obsessed with wheels.",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "We're Two Tyred: a bicycle wheel company with a simple belief that the right wheels can make every ride feel better."
+    },
+    {
+      "type": "text",
+      "text": "## What goes into a wheel\n\nEvery wheel brings together a rim, a hub and spokes. Rim width affects tyre choice; the hub needs to suit your bike's axle and brakes; the spoke pattern helps the wheel carry its load. We consider how those parts work together, not just how they look on their own."
+    },
+    {
+      "type": "text",
+      "text": "## Built around the ride\n\nA road ride, a gravel route and a daily commute ask different things of a wheel. We start with the bike, the terrain and the rider, then look at details such as tyre size, brake type and the kind of load the wheels will carry.\n\nNot sure what fits? Tell us about your bike and we'll help you start the conversation."
+    },
+    { "type": "cta", "label": "Get in touch", "url": "/contact/" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "generic-static-site-with-cms",
+  "packageManager": "yarn@4.11.0",
+  "scripts": {
+    "build": "eleventy",
+    "dev": "eleventy --serve",
+    "test": "node --test tests/content.test.cjs && yarn build && node tests/site.test.cjs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@axe-core/playwright": "^4.14.1",
+    "markdown-it": "^15.0.3",
+    "playwright": "^1.65.2",
+    "playwright-core": "^1.65.2"
+  }
+}

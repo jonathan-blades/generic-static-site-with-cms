@@ -1,0 +1,75 @@
+backend:
+  name: github
+  repo: jonathan-blades/generic-static-site-with-cms
+  branch: main
+  auth_methods: [token]
+
+publish_mode: editorial_workflow
+media_folder: src/uploads
+public_folder: /uploads
+
+collections:
+  - name: pages
+    label: Pages
+    files:
+      - name: home
+        label: Home
+        file: src/_data/sitepages/home.json
+        fields: &page_fields
+          - { name: title, label: Page title, widget: string }
+          - name: blocks
+            label: Content blocks
+            label_singular: block
+            widget: list
+            required: false
+            types:
+              - name: text
+                label: Markdown text
+                fields:
+                  - name: text
+                    label: Text
+                    widget: markdown
+                    hint: Use headings starting at level 2. Add images using image blocks, not Markdown.
+                    buttons: [bold, italic, strikethrough, code, link, heading-two, heading-three, heading-four, heading-five, heading-six, bulleted-list, numbered-list, quote]
+                    editor_components: [code-block]
+              - name: image
+                label: Image
+                fields:
+                  - { name: image, label: Image, widget: image }
+                  - { name: decorative, label: Decorative image, widget: boolean, default: false }
+                  - name: alt
+                    label: Alternative text
+                    widget: string
+                    required: false
+                    hint: Required for informative images; leave empty for decorative images.
+                  - { name: caption, label: Caption, widget: string, required: false }
+              - name: cta
+                label: Call to action
+                fields:
+                  - { name: label, label: Link text, widget: string }
+                  - name: url
+                    label: Link destination
+                    widget: string
+                    hint: Use a site path beginning with /, a fragment beginning with #, or an HTTP, HTTPS, mailto or tel URL.
+      - name: about
+        label: About us
+        file: src/_data/sitepages/about.json
+        fields: *page_fields
+      - name: contact
+        label: Contact
+        file: src/_data/sitepages/contact.json
+        fields: *page_fields
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Site details
+        file: src/_data/site.json
+        fields:
+          - { name: name, label: Site name, widget: string }
+          - { name: footer, label: Footer text, widget: string }
+          - name: email
+            label: Contact email
+            widget: string
+            required: false
+            pattern: ['^[^\s@?&#/]+@[^\s@?&#/]+\.[^\s@?&#/]+$', 'Enter a valid email address.']

@@ -1,0 +1,17 @@
+{% for block in pageData.blocks %}
+  {% case block.type %}
+    {% when "text" %}
+      <div class="content-block content-block--text prose">{{ block.text | markdownBlock }}</div>
+    {% when "image" %}
+      <figure class="content-block content-block--image">
+        {% if block.decorative %}
+          <img src="{{ block.image | url | escape }}" alt="" loading="lazy">
+        {% else %}
+          <img src="{{ block.image | url | escape }}" alt="{{ block.alt | escape }}" loading="lazy">
+        {% endif %}
+        {% if block.caption != blank %}<figcaption>{{ block.caption | escape }}</figcaption>{% endif %}
+      </figure>
+    {% when "cta" %}
+      <p class="content-block content-block--cta"><a class="button" href="{{ block.url | url | escape }}"><span>{{ block.label | escape }}</span><span class="button__arrow" aria-hidden="true">↗</span></a></p>
+  {% endcase %}
+{% endfor %}

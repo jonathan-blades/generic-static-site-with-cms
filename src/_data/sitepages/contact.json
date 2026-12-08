@@ -1,0 +1,13 @@
+{
+  "title": "Let's talk wheels.",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Have a question about Two Tyred or the wheels we make? We'd love to hear what you're riding and where you want to go next."
+    },
+    {
+      "type": "text",
+      "text": "## Drop us a line\n\nTell us a little about your bike, the kind of riding you enjoy and what you need help with. If you're asking about compatibility, details like your tyre size, brake type and axle measurements are a helpful place to start. Photos or your bike's make and model can help too."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+.site-footer {
+  padding-block: 1.5rem;
+  color: var(--paper);
+  background: var(--ink);
+
+  .container {
+    display: flex;
+    min-height: 3.5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+
+  p {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  a {
+    color: var(--paper);
+  }
+}

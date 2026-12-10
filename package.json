@@ -9,6 +9,7 @@
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
     "@axe-core/playwright": "^4.14.1",
+    "lightningcss": "^1.33.0",
     "markdown-it": "^15.0.3",
     "playwright": "^1.65.2",
     "playwright-core": "^1.65.2"

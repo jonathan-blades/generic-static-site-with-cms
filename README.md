@@ -24,6 +24,14 @@ The test command validates content, builds the site and runs keyboard, responsiv
 
 The default site root is `/`. For a deployment under a subpath, set `SITE_BASE_PATH` to a leading- and trailing-slash path such as `/example/` before building. Serve the resulting `_site` directory at that path. Cloudflare Pages deployments normally use `/`; the admin Access path must also include any configured prefix.
 
+## Styles
+
+`src/assets/css/site.css` is the stylesheet entry point. It imports the base, component, page, responsive and reduced-motion modules in cascade order. Edit the modules rather than generated files in `_site`. Follow `prose.css` for nesting style: omit `&` for descendant selectors, retain it for attached states/pseudo-elements and direct-child selectors (`&> ...`), and place each selector in a list on its own line. Avoid nesting selector lists with different specificity, which can change the cascade.
+
+Both `yarn build` and `yarn dev` use Lightning CSS to bundle imports, compile nesting, apply browser compatibility transforms and minify one output file at `/assets/css/site.css`. There are no browser-side CSS imports. Imported stylesheet changes trigger Eleventy rebuilds, including incremental builds; no separate CSS watcher is required.
+
+The browser baseline is Chrome/Edge 109+, Firefox 115+, and Safari/iOS 16.4+. Compilation does not polyfill unsupported selectors such as `:has()`. Responsive overrides remain in `responsive.css`, after component and page styles, to preserve their original cascade; reduced-motion overrides are imported last.
+
 ## Content
 
 In the CMS, **Pages** contains the three fixed pages and **Site settings** contains the site name, footer and contact email. The email link appears once an email address is set. The Two Tyred brand and copy are fictional; check all content and contact details before publishing. The content is stored as JSON so the CMS can manage typed block lists; text blocks contain Markdown.

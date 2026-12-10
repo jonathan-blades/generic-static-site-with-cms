@@ -1,0 +1,27 @@
+.button {
+  display: inline-flex;
+  min-height: 3.35rem;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 0.8rem 1.2rem;
+  border: 1px solid var(--rust);
+  color: var(--paper);
+  background: var(--rust);
+  font-size: 0.87rem;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  text-decoration: none;
+  transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
+  
+  &:hover {
+    color: var(--paper);
+    background: var(--rust-dark);
+    transform: translateY(-2px);
+  }
+}
+
+.button__arrow {
+  font-size: 1.15rem;
+  line-height: 1;
+}

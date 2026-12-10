@@ -1,0 +1,113 @@
+.home-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(20rem, 7fr);
+  align-items: start;
+  column-gap: clamp(2rem, 5vw, 5rem);
+  margin-bottom: clamp(3.5rem, 7vw, 6.5rem);
+
+  .page-lead {
+    align-self: center;
+    margin: 0;
+    padding-block: 3rem 2rem;
+  }
+
+  .content-block--image {
+    max-width: none;
+    margin: 0;
+    transform: translateY(-1.25rem);
+
+    img {
+      max-height: 31rem;
+      aspect-ratio: 5 / 4;
+      object-position: 50% 58%;
+    }
+  }
+
+  .content-block--cta {
+    grid-column: 1;
+    margin: 0 0 0 clamp(0rem, 8vw, 7rem);
+    align-self: start;
+
+    .button {
+      min-height: 44px;
+      border-color: var(--ink);
+      color: var(--ink);
+      background: transparent;
+
+      &:hover {
+        color: var(--paper);
+        background: var(--ink);
+      }
+    }
+  }
+}
+
+.home-body {
+  display: grid;
+  gap: clamp(3.5rem, 7vw, 6rem);
+
+  .content-block--text {
+    display: grid;
+    max-width: none;
+    grid-template-columns: minmax(12rem, 4fr) minmax(0, 8fr);
+    column-gap: clamp(2rem, 6vw, 6rem);
+    margin-inline: 0;
+
+    h2 {
+      grid-column: 1;
+      margin: 0;
+      padding-top: 0.25rem;
+      border-top: 3px solid var(--rust);
+
+      &~* {
+        grid-column: 2;
+      }
+
+      &+* {
+        margin-top: 0;
+      }
+    }
+
+    &:has(> ul) {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 1.25rem;
+
+      h2~* {
+        grid-column: 1;
+        margin-block: 0;
+      }
+    }
+
+    ul {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+      margin-block: 0.25rem 1.25rem;
+      padding: 0;
+      list-style: none;
+
+      li {
+        display: grid;
+        min-height: 0;
+        grid-template-columns: minmax(8.5rem, 0.32fr) minmax(0, 1fr);
+        align-items: baseline;
+        gap: 1.25rem;
+        padding: 1.15rem 1.1rem 1.25rem;
+        border-left: 1px solid var(--line);
+        border-right: 1px solid var(--line);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+
+        strong {
+          display: block;
+          margin-bottom: 0;
+          color: var(--rust-dark);
+          font-family: var(--font-display);
+          font-size: 1.35rem;
+        }
+      }
+    }
+  }
+
+}

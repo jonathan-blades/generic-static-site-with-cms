@@ -39,6 +39,31 @@ after(async () => {
   if (server) await new Promise((resolve) => server.close(resolve));
 });
 
+test("stylesheet is bundled, flattened and minified", async () => {
+  const directory = path.resolve("src", "assets", "css");
+  const sourceSize = fs.readdirSync(directory)
+    .filter((name) => name.endsWith(".css"))
+    .reduce((size, name) => size + fs.statSync(path.join(directory, name)).size, 0);
+  const css = fs.readFileSync(path.join(root, "assets", "css", "site.css"), "utf8");
+  assert.doesNotMatch(css, /@import\b/);
+  assert.ok(Buffer.byteLength(css) < sourceSize * 0.8, "Bundle should be at least 20% smaller than the source");
+  const page = await browser.newPage();
+  try {
+    await page.goto(origin);
+    assert.equal(await page.evaluate(() => {
+      function isFlat(rules) {
+        return [...rules].every((rule) =>
+          rule.type === CSSRule.STYLE_RULE
+            ? !rule.cssRules?.length
+            : !rule.cssRules || isFlat(rule.cssRules));
+      }
+      return [...document.styleSheets].every((sheet) => isFlat(sheet.cssRules));
+    }), true, "Build should compile nesting instead of relying on browser support");
+  } finally {
+    await page.close();
+  }
+});
+
 for (const [route, current] of [["", "Home"], ["about/", "About us"], ["contact/", "Contact"]]) {
   test(`${current} is accessible and works without JavaScript`, async () => {
     const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 800 } });

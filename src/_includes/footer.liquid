@@ -1,3 +1,8 @@
 <footer class="site-footer">
-  <div class="container"><p>{{ site.footer | escape }}</p></div>
+  <div class="container">
+    <p>{{ site.footer | escape }}</p>
+    {% if site.email != empty %}
+      <p><a href="mailto:{{ site.email | escape }}">{{ site.email | escape }}</a></p>
+    {% endif %}
+  </div>
 </footer>

@@ -16,6 +16,7 @@ collections:
         label: Home
         file: src/_data/sitepages/home.json
         fields: &page_fields
+          - { name: eyebrow, label: Eyebrow, widget: string, required: false }
           - { name: title, label: Page title, widget: string }
           - name: blocks
             label: Content blocks
@@ -43,6 +44,9 @@ collections:
                     required: false
                     hint: Required for informative images; leave empty for decorative images.
                   - { name: caption, label: Caption, widget: string, required: false }
+                  - { name: hideCaption, label: Hide caption behind Photo credit disclosure, widget: boolean, default: false }
+                  - { name: sourceUrl, label: Source URL, widget: string, required: false }
+                  - { name: licenseUrl, label: License URL, widget: string, required: false }
               - name: cta
                 label: Call to action
                 fields:

@@ -1,4 +1,5 @@
 {
+  "eyebrow": "Workshop thinking",
   "title": "A little obsessed with wheels.",
   "blocks": [
     {
@@ -6,12 +7,22 @@
       "text": "We're Two Tyred: a bicycle wheel company with a simple belief that the right wheels can make every ride feel better."
     },
     {
-      "type": "text",
-      "text": "## What goes into a wheel\n\nEvery wheel brings together a rim, a hub and spokes. Rim width affects tyre choice; the hub needs to suit your bike's axle and brakes; the spoke pattern helps the wheel carry its load. We consider how those parts work together, not just how they look on their own."
+      "type": "image",
+      "image": "/uploads/bicycle-workbench.jpg",
+      "decorative": false,
+      "alt": "A bicycle repair workbench holding wheels and small parts",
+      "caption": "“Bicycle repair shop - bike parts on work bench” by Alextredz / Tredz, CC BY-SA 4.0.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bicycle_repair_shop_-_bike_parts_on_work_bench.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "hideCaption": true
     },
     {
       "type": "text",
-      "text": "## Built around the ride\n\nA road ride, a gravel route and a daily commute ask different things of a wheel. We start with the bike, the terrain and the rider, then look at details such as tyre size, brake type and the kind of load the wheels will carry.\n\nNot sure what fits? Tell us about your bike and we'll help you start the conversation."
+      "text": "## How we build confidence\n\n1. **Understand the ride** — We ask about the bike, terrain, distance and how you expect to use the wheels.\n2. **Match the parts** — Rim, hub, spokes and tyre size are considered together for fit and the loads you carry.\n3. **Build for the road ahead** — The finished wheel should suit the job, feel dependable and remain sensible to maintain."
+    },
+    {
+      "type": "text",
+      "text": "## Built around the rider\n\nA road ride, a gravel route and a daily commute ask different things of a wheel. We start with the bike and the rider, then look at tyre size, brake type, axle fit and the kind of load the wheels will carry.\n\nNot sure what fits? Tell us what you ride and where you want to take it. A clear set of measurements is more useful than a guess."
     },
     { "type": "cta", "label": "Get in touch", "url": "/contact/" }
   ]

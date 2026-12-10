@@ -1,0 +1,73 @@
+:root {
+  color-scheme: light;
+  --paper: #f3efe6;
+  --paper-deep: #e8e1d4;
+  --ink: #22231f;
+  --muted: #625f55;
+  --line: #c9c1b2;
+  --rust: #a64b31;
+  --rust-dark: #77331f;
+  --olive: #555b42;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-body: "Aptos", "Segoe UI", "Trebuchet MS", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: linear-gradient(135deg, rgb(255 255 255 / 38%), transparent 36rem), radial-gradient(circle at 92% 18%, rgb(85 91 66 / 7%), transparent 22rem), var(--paper);
+}
+
+::selection {
+  color: var(--paper);
+  background: var(--olive);
+}
+
+a {
+  color: var(--rust-dark);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    color: var(--rust);
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--rust);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 10;
+  top: -8rem;
+  left: 1rem;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  color: var(--paper);
+  background: var(--ink);
+
+  &:focus {
+    top: 1rem;
+  }
+}
+
+.container {
+  width: min(100% - 3rem, 78rem);
+  margin-inline: auto;
+}

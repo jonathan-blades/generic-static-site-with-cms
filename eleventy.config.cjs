@@ -1,5 +1,7 @@
 const fs = require("node:fs");
+const path = require("node:path");
 const MarkdownIt = require("markdown-it");
+const { bundleAsync, Features } = require("lightningcss");
 const { validateContent, validateSettings } = require("./lib/content.cjs");
 
 module.exports = function (eleventyConfig) {
@@ -27,7 +29,30 @@ module.exports = function (eleventyConfig) {
     }
   });
   eleventyConfig.addFilter("markdownBlock", (value) => markdown.render(value));
-  eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  eleventyConfig.addTemplateFormats("css");
+  eleventyConfig.addWatchTarget("src/assets/css/");
+  eleventyConfig.addExtension("css", {
+    outputFileExtension: "css",
+    compile: async function (_inputContent, inputPath) {
+      if (path.resolve(inputPath) !== path.resolve("src/assets/css/site.css")) return;
+
+      const dependencies = new Set();
+      const { code } = await bundleAsync({
+        filename: inputPath,
+        minify: true,
+        targets: { chrome: 109 << 16, firefox: 115 << 16, safari: (16 << 16) | (4 << 8) },
+        include: Features.Nesting,
+        resolver: {
+          read(filename) {
+            dependencies.add(filename);
+            return fs.readFileSync(filename, "utf8");
+          },
+        },
+      });
+      this.addDependencies(inputPath, [...dependencies]);
+      return () => code.toString();
+    },
+  });
   eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
   eleventyConfig.addPassthroughCopy({ "src/uploads": "uploads" });
 

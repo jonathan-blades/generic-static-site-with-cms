@@ -1,4 +1,5 @@
 {
+  "eyebrow": "Talk wheels with us",
   "title": "Let's talk wheels.",
   "blocks": [
     {
@@ -6,8 +7,18 @@
       "text": "Have a question about Two Tyred or the wheels we make? We'd love to hear what you're riding and where you want to go next."
     },
     {
+      "type": "image",
+      "image": "/uploads/bicycle-rack.jpg",
+      "decorative": false,
+      "alt": "Bicycles parked beside a spiral bicycle rack on a welcoming city street",
+      "caption": "“Bicycle rack in Kraków, Poland” by Kgbo, CC BY-SA 4.0.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bicycle_rack_in_Krak%C3%B3w,_Poland.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "hideCaption": true
+    },
+    {
       "type": "text",
-      "text": "## Drop us a line\n\nTell us a little about your bike, the kind of riding you enjoy and what you need help with. If you're asking about compatibility, details like your tyre size, brake type and axle measurements are a helpful place to start. Photos or your bike's make and model can help too."
+      "text": "## What to include\n\nFor a wheel or fit question, tell us:\n\n- Your bike's make and model\n- Road, gravel or everyday use\n- Current tyre size and brake type\n- Axle and compatibility details you know\n- Any photo that shows the relevant part\n\nAn email is the best place to start. Include only the detail you are comfortable sharing."
     }
   ]
 }

@@ -1,9 +1,20 @@
 {
   "title": "Good wheels. Great rides. Loads of fun.",
+  "eyebrow": "Built around the ride",
   "blocks": [
     {
       "type": "text",
-      "text": "The best rides start where the rubber meets the road. At Two Tyred, we make bicycle wheels for the journeys you take every day and the ones you remember long after."
+      "text": "The right wheels make the whole ride feel more considered. We match parts to your bicycle, your roads and the way you actually ride."
+    },
+    {
+      "type": "image",
+      "image": "/uploads/bicycle-wheel-closeup.jpg",
+      "decorative": false,
+      "alt": "Close-up view of a bicycle front wheel, spokes and hub",
+      "caption": "“Bicycle wheel (close-up)” by Vegasjon, CC BY-SA 4.0.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bicycle_wheel_(close-up).JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "hideCaption": true
     },
     {
       "type": "cta",

@@ -1,7 +1,16 @@
 {% for block in pageData.blocks %}
+  {% if contentKey == "contact" and forloop.first and block.type == "text" %}
+    <div class="contact-intro">
+  {% endif %}
+  {% if contentKey == "home" and forloop.first %}
+    <div class="home-intro">
+  {% elsif contentKey == "home" and forloop.index == 4 %}
+    </div>
+    <div class="home-body">
+  {% endif %}
   {% case block.type %}
     {% when "text" %}
-      <div class="content-block content-block--text prose">{{ block.text | markdownBlock }}</div>
+      <div class="content-block content-block--text{% if forloop.first %} page-lead{% endif %} prose">{{ block.text | markdownBlock }}</div>
     {% when "image" %}
       <figure class="content-block content-block--image">
         {% if block.decorative %}
@@ -9,9 +18,38 @@
         {% else %}
           <img src="{{ block.image | url | escape }}" alt="{{ block.alt | escape }}" loading="lazy">
         {% endif %}
-        {% if block.caption != blank %}<figcaption>{{ block.caption | escape }}</figcaption>{% endif %}
+        {% if block.caption != blank %}
+          <figcaption>
+            {% if block.hideCaption %}
+              <details class="image-credit">
+                <summary>Photo credit · CC BY-SA 4.0</summary>
+                <span>
+                  {{ block.caption | escape }}
+                  {% if block.sourceUrl != blank %}<a href="{{ block.sourceUrl | escape }}" rel="noopener">Source</a>{% endif %}
+                  {% if block.sourceUrl != blank and block.licenseUrl != blank %} · {% endif %}
+                  {% if block.licenseUrl != blank %}<a href="{{ block.licenseUrl | escape }}" rel="noopener">CC BY-SA 4.0</a>{% endif %}
+                </span>
+              </details>
+            {% else %}
+              {{ block.caption | escape }}
+              {% if block.sourceUrl != blank %} <a href="{{ block.sourceUrl | escape }}" rel="noopener">Source</a>{% endif %}
+              {% if block.licenseUrl != blank %} · <a href="{{ block.licenseUrl | escape }}" rel="noopener">CC BY-SA 4.0</a>{% endif %}
+            {% endif %}
+          </figcaption>
+        {% endif %}
       </figure>
     {% when "cta" %}
       <p class="content-block content-block--cta"><a class="button" href="{{ block.url | url | escape }}"><span>{{ block.label | escape }}</span><span class="button__arrow" aria-hidden="true">↗</span></a></p>
   {% endcase %}
+  {% if contentKey == "contact" and forloop.first and block.type == "text" %}
+      {% include "contact-action.liquid" %}
+    </div>
+  {% endif %}
+  {% if contentKey == "home" and forloop.last %}
+    {% if forloop.index <= 3 %}
+      </div>
+    {% else %}
+      </div>
+    {% endif %}
+  {% endif %}
 {% endfor %}

@@ -1,0 +1,7 @@
+{% if site.email != empty %}
+  <aside class="contact-action" aria-label="Email Two Tyred">
+    <p class="contact-action__label">Start by email</p>
+    <a class="button contact-action__button" href="mailto:{{ site.email | escape }}"><span>Email {{ site.name | escape }}</span><span class="button__arrow" aria-hidden="true">↗</span></a>
+    <p>We usually reply within two working days.</p>
+  </aside>
+{% endif %}

@@ -9,20 +9,24 @@
       <header class="page-header">
         <div class="page-header__copy">
           <p class="eyebrow">
-            {% case contentKey %}
-              {% when "home" %}For everyday rides
-              {% when "about" %}Our point of view
-              {% when "contact" %}Talk wheels with us
-            {% endcase %}
+            {% if pageData.eyebrow != blank %}
+              {{ pageData.eyebrow | escape }}
+            {% else %}
+              {% case contentKey %}
+                {% when "home" %}For everyday rides
+                {% when "about" %}Our point of view
+                {% when "contact" %}Talk wheels with us
+              {% endcase %}
+            {% endif %}
           </p>
           <h1>{{ pageData.title | escape }}</h1>
         </div>
         <span class="page-header__wheel" aria-hidden="true"></span>
       </header>
-      {% include "blocks.liquid" %}
-      {% if contentKey == "contact" and site.email != empty %}
-        <p class="contact-email">Contact us: <a href="mailto:{{ site.email | escape }}">{{ site.email | escape }}</a></p>
+      {% if contentKey == "contact" and pageData.blocks.first.type != "text" %}
+        {% include "contact-action.liquid" %}
       {% endif %}
+      {% include "blocks.liquid" %}
     </main>
     {% include "footer.liquid" %}
   </body>

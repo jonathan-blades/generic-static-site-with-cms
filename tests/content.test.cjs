@@ -19,6 +19,23 @@ test("requires alt text only for informative images", () => {
   assert.doesNotThrow(() => validate({ type: "image", image: "/uploads/a.png", decorative: false, alt: "A tree" }));
 });
 
+test("validates optional image source and licence URLs", () => {
+  assert.doesNotThrow(() => validate({
+    type: "image",
+    image: "/uploads/a.png",
+    decorative: false,
+    alt: "A bicycle",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:A.png",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+  }));
+  assert.throws(() => validate({
+    type: "image",
+    image: "/uploads/a.png",
+    decorative: true,
+    sourceUrl: "javascript:alert(1)"
+  }), /sourceUrl/);
+});
+
 test("rejects unsafe call-to-action links and unknown block types", () => {
   assert.throws(() => validate({ type: "cta", label: "Link", url: "javascript:alert(1)" }), /root-relative/);
   assert.throws(() => validate({ type: "other" }), /unknown block/);

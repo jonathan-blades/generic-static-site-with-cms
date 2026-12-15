@@ -544,7 +544,7 @@ __metadata:
     lightningcss: "npm:^1.33.0"
     markdown-it: "npm:^15.0.3"
     playwright: "npm:^1.65.2"
-    playwright-core: "npm:^1.65.2"
+    playwright-core: "npm:^1.66.0"
   languageName: unknown
   linkType: soft
 
@@ -1012,12 +1012,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"playwright-core@npm:1.65.2, playwright-core@npm:^1.65.2":
+"playwright-core@npm:1.65.2":
   version: 1.65.2
   resolution: "playwright-core@npm:1.65.2"
   bin:
     playwright-core: cli.js
   checksum: 10c0/046623f10fcc617d85c363e0d5279bac2dba6929fe168c9ef468ca9a19acded9bb9dcb3281750820446ca2c247d89bcb224e2e6fc522187079d177e0ecf94fef
+  languageName: node
+  linkType: hard
+
+"playwright-core@npm:^1.66.0":
+  version: 1.66.0
+  resolution: "playwright-core@npm:1.66.0"
+  bin:
+    playwright-core: cli.js
+  checksum: 10c0/10db7b6261ce140aed0be988c7d461e7c07b3d280f3a1c8b2c08c9fc8adb95ac3b4a211c6a43be1b84f2f373c9fff6a7d43c7df90dd08ae60dc2bdef99a1af5d
   languageName: node
   linkType: hard
 

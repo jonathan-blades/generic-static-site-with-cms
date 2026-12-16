@@ -1,5 +1,6 @@
 {
-  "title": "Good wheels. Great rides.",
+  "eyebrow": "Built around the ride",
+  "title": "Good wheels. Great rides. We love Bikes",
   "blocks": [
     {
       "type": "text",
@@ -12,8 +13,8 @@
       "alt": "Close-up view of a bicycle front wheel, spokes and hub",
       "caption": "“Bicycle wheel (close-up)” by Vegasjon, CC BY-SA 4.0.",
       "hideCaption": true,
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bicycle_wheel_(close-up).JPG"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bicycle_wheel_(close-up).JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
       "type": "cta",
@@ -33,6 +34,5 @@
       "label": "Talk to us about wheels",
       "url": "/contact/"
     }
-  ],
-  "eyebrow": "Built around the ride"
+  ]
 }

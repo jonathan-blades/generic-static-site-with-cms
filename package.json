@@ -12,6 +12,6 @@
     "lightningcss": "^1.33.0",
     "markdown-it": "^15.0.3",
     "playwright": "^1.65.2",
-    "playwright-core": "^1.65.2"
+    "playwright-core": "^1.66.1"
   }
 }
